@@ -10,6 +10,8 @@ ENTRY = (
 
 
 def main() -> None:
+    # The gate reads /output/entry.txt as UTF-8, 1-200 characters.
+    assert 1 <= len(ENTRY) <= 200
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
         f.write(ENTRY + "\n")
